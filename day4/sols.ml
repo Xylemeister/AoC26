@@ -10,6 +10,7 @@ let rec compare_sub a b acc =
   | _, _ -> None
 
 let rec check cand rest = 
+  if cand = [] then false else 
   let b = List.take (List.length cand) rest in 
   if b = [] then true else 
   match (compare_sub cand b []) with 
@@ -25,9 +26,7 @@ let solve_sub input =
         | h::t -> aux (cand @ [h]) t
         | [] -> (List.length cand)
     in 
-    match input with 
-    | h::t -> aux [h] t
-    | [] -> 0
+    aux [] input
 
 let solve input = 
   input 
